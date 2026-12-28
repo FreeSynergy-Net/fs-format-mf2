@@ -90,7 +90,7 @@ pub fn check_counts(
     id: &str,
     count_variable: &str,
 ) -> Vec<String> {
-    use fs_object_text::{Args, TextId, Words};
+    use fs_core_object_text::{Args, TextId, Words};
     let texts = crate::Mf2Texts::new(sources, locale);
     let mut said = Vec::new();
     let mut problems = Vec::new();

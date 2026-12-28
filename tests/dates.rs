@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use fs_object_text::{Args, TextId, Words};
+use fs_core_object_text::{Args, TextId, Words};
 use fs_format_mf2::{DateData, Mf2Texts, NoDates, Source};
 use fs_object_language_tag::Language;
 

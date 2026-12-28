@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use fs_object_text::{
+use fs_core_object_text::{
     Args, Follower, LanguageChoice, LanguageOwner, LanguageWindow, TextId, Words,
 };
 use fs_format_mf2::{Mf2Texts, Source};

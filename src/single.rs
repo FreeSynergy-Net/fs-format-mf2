@@ -1,13 +1,13 @@
 //! One single `MessageFormat` 2 message as `Words`: what one entry of a language map of a text object holds (feature `compile`).
 //!
 //! Pattern: Adapter – `Mf2Texts` of one language with one message; the maker that a text object reader asks (`Mf2Patterns`) lives in
-//! `fs-object-text`, which sits above this crate, so no type of it is named here.
+//! `fs-core-object-text`, which sits above this crate, so no type of it is named here.
 
 use std::collections::HashMap;
 use std::fmt;
 use std::sync::Mutex;
 
-use fs_object_text::{TEXT_MAX_BYTES, TextId};
+use fs_core_object_text::{TEXT_MAX_BYTES, TextId};
 use fs_object_language_tag::Language as Tag;
 
 use crate::Mf2Texts;

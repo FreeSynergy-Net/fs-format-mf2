@@ -6,7 +6,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use fs_object_text::{Args, TextId, Words};
+use fs_core_object_text::{Args, TextId, Words};
 use fs_format_mf2::{DateData, DateDir, LoadError, Mf2Texts, NoDates};
 use fs_object_language_tag::Language;
 

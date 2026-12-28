@@ -1,6 +1,6 @@
 //! One single `MessageFormat` 2 message as `Words` (feature `compile`).
 
-use fs_object_text::{Args, TextId, Words};
+use fs_core_object_text::{Args, TextId, Words};
 use fs_format_mf2::{MESSAGE_MAX_BYTES, MessageRefused, Mf2Texts};
 use fs_object_language_tag::Language;
 

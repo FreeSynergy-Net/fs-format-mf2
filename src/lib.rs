@@ -7,9 +7,9 @@
 //! way (feature `compile`, on by default until wave C of the texts draft): one text file per language next to the code
 //! (`texts/en.mf2`, `texts/de.mf2`), embedded with `include_str!`, compiled when a message is first asked for, and
 //! [`check_pairs`], the build-time check every crate with texts runs as a test. [`Mf2Texts`] is a
-//! [`Words`](fs_object_text::Words) over one locale and its fallback chain (`de-AT`, `de`, English). The library is `mf2`
+//! [`Words`](fs_core_object_text::Words) over one locale and its fallback chain (`de-AT`, `de`, English). The library is `mf2`
 //! (pinned to `=3.0.0`; see `DESIGN` for the licence and the reservations of ADR 0057). It is a separate crate so that
-//! `fs-object-text` stays std only.
+//! `fs-core-object-text` stays std only.
 //!
 //! Pattern: Adapter (`mf2` behind `Words`) + Chain (the languages) — this file only declares modules and re-exports.
 

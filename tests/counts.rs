@@ -4,7 +4,7 @@
 //! Tests: model tests over the `check_counts` render for n = 0, 1, 2 in German and English; the counter-test is a message
 //! that was written without a plural selector.
 
-use fs_object_text::Words;
+use fs_core_object_text::Words;
 use fs_format_mf2::{Source, check_counts};
 use fs_object_language_tag::Language;
 
@@ -41,8 +41,8 @@ fn a_count_text_with_a_plural_selector_says_one_and_many_in_both_languages() {
     let say = |n| {
         texts
             .say(
-                &fs_object_text::TextId::new("pages"),
-                &fs_object_text::Args::new().count("count", n),
+                &fs_core_object_text::TextId::new("pages"),
+                &fs_core_object_text::Args::new().count("count", n),
             )
             .text()
             .to_owned()

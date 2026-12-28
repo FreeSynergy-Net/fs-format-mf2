@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use fs_object_text::{DateNames, Weekday, Width};
+use fs_core_object_text::{DateNames, Weekday, Width};
 use fs_format_mf2::{DateData, DateDir, NeutralDateNames, NoDates, date_names};
 use fs_object_language_tag::Language;
 

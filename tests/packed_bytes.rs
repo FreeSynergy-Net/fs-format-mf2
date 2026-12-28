@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use fs_object_text::{Args, Words};
+use fs_core_object_text::{Args, Words};
 use fs_format_mf2::{DateDir, LoadError, Mf2Texts, PackedBytes};
 use fs_object_language_tag::Language;
 

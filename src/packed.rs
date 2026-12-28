@@ -12,7 +12,7 @@ use std::fmt;
 use std::path::Path;
 use std::sync::Arc;
 
-use fs_object_text::{chain, english};
+use fs_core_object_text::{chain, english};
 use fs_object_language_tag::Language;
 use mf2_catalog::{Catalog, Manifest};
 

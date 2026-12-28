@@ -1,5 +1,5 @@
 //! Neutral display of a date and a time of day (UTC), until the date functions of `mf2` are connected (the same limit as
-//! `fs-object-text`: `YYYY-MM-DD`, `HH:MM`).
+//! `fs-core-object-text`: `YYYY-MM-DD`, `HH:MM`).
 //!
 //! Pattern: none — pure functions.
 
