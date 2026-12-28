@@ -8,8 +8,8 @@
 //! (`texts/en.mf2`, `texts/de.mf2`), embedded with `include_str!`, compiled when a message is first asked for, and
 //! [`check_pairs`], the build-time check every crate with texts runs as a test. [`Mf2Texts`] is a
 //! [`Words`](fs_object_text::words::Words) over one locale and its fallback chain (`de-AT`, `de`, English). The library is `mf2`
-//! (pinned to `=3.0.0`; see `DESIGN` for the licence and the reservations of ADR 0057). It is a separate crate so that
-//! `fs-object-text` stays std only.
+//! (pinned to `=3.0.0`; see `DESIGN` for the licence and the reservations of ADR 0057). Until the split (see the CHECKLIST) this crate depends on `fs-object-text` for the words traits; after it only the reader stays here and
+//! `fs-object-text` (feature for the ICU implementation) depends on this crate, never the other way round.
 //!
 //! Pattern: Adapter (`mf2` behind `Words`) + Chain (the languages) — this file only declares modules and re-exports.
 

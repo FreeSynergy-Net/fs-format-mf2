@@ -1,7 +1,7 @@
 //! One single `MessageFormat` 2 message as `Words`: what one entry of a language map of a text object holds (feature `compile`).
 //!
-//! Pattern: Adapter – `Mf2Texts` of one language with one message; the maker that a text object reader asks (`Mf2Patterns`) lives in
-//! `fs-object-text`, which sits above this crate, so no type of it is named here.
+//! Pattern: Adapter – `Mf2Texts` of one language with one message; the maker that a text object reader asks (`Mf2Patterns`) belongs in
+//! `fs-object-text` (its ICU implementation, behind a feature) once the split is done: that crate then depends on this reader, so no type of it is named here.
 
 use std::collections::HashMap;
 use std::fmt;
