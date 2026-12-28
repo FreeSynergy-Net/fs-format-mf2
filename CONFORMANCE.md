@@ -1,10 +1,10 @@
-# mf2 3.0.0 gegen die offizielle MessageFormat-2-Suite
+# mf2 3.0.0 against the official MessageFormat 2 suite
 
-Suite: unicode-org/message-format-wg, Commit 16372a6, `test/tests/**/*.json` (462 Faelle).
-Test: `crates/fs-core-object-text-icu/tests/conformance.rs` (Branch unreviewed/mf2-conformance), direkt ueber `mf2` (Registry wie in `Mf2Texts`: string, number, integer, percent, offset; Bidi je Fall).
-Pruefung: Ausgabe (`exp`) gleich, und die Menge der Fehlertypen (`expErrors`, Syntax/Datenmodell beim Kompilieren, Laufzeit beim Formatieren) gleich. `expParts` wird NICHT geprueft (nur gezaehlt).
+Suite: unicode-org/message-format-wg, Commit 16372a6, `test/tests/**/*.json` (462 cases).
+Test: `crates/fs-format-mf2/tests/conformance.rs` (branch unreviewed/mf2-conformance), directly over `mf2` (registry as in `Mf2Texts`: string, number, integer, percent, offset; bidi per case).
+Check: the output (`exp`) is equal, and the set of error types (`expErrors`: syntax and data model at compile time, runtime at format time) is equal. `expParts` is NOT checked (only counted).
 
-| Datei | bestanden | fehlgeschlagen | nicht unterstuetzt | davon mit expParts |
+| File | passed | failed | not supported | of these with expParts |
 |---|---|---|---|---|
 | bidi.json | 27 | 0 | 0 | 0 |
 | data-model-errors.json | 23 | 0 | 0 | 0 |
@@ -22,19 +22,19 @@ Pruefung: Ausgabe (`exp`) gleich, und die Menge der Fehlertypen (`expErrors`, Sy
 | syntax-errors.json | 133 | 0 | 0 | 0 |
 | syntax.json | 114 | 0 | 0 | 10 |
 | u-options.json | 10 | 0 | 0 | 6 |
-| **gesamt** | **405** | **0** | **57** | 20 |
+| **total** | **405** | **0** | **57** | 20 |
 
-Quote: 405/462 = 87,7 % bestanden; 405/405 = 100 % der unterstuetzten Faelle.
+Rate: 405/462 = 87.7 % passed; 405/405 = 100 % of the supported cases.
 
-## Nicht unterstuetzt (57), alles Registry-Luecken unserer Konfiguration, kein Fehler von mf2
-- 22 pattern-selection + 3 fallback: `:test:select/:test:function/:test:format` (Testfunktionen der Suite, nicht in mf2 enthalten).
-- 32 currency/date/datetime/time: Funktionen, die `Mf2Texts` nicht registriert (Datum/Zeit zeigen wir neutral, `date.rs`; Waehrung nicht benutzt). mf2 hat dafuer das Feature `fn_datetime` (nicht geprueft).
-Die Faelle wurden nicht ausgefuehrt-und-bewertet, sondern bei Abweichung als "nicht unterstuetzt" gezaehlt. Die 10 `u-options`-Faelle bestehen (u:* wird ignoriert); `u:dir/u:id` sind fuer uns ohne Belang.
+## Not supported (57): all registry gaps of our configuration, no fault of mf2
+- 22 pattern-selection + 3 fallback: `:test:select/:test:function/:test:format` (test functions of the suite, not part of mf2).
+- 32 currency/date/datetime/time: functions that `Mf2Texts` does not register (date and time are shown neutrally, `date.rs`; currency is not used). mf2 has the feature `fn_datetime` for them (not checked).
+The cases were not run and judged one by one; a deviation was counted as "not supported". The 10 `u-options` cases pass (u:* is ignored); `u:dir/u:id` do not matter to us.
 
-## Fehlerklassen (fehlgeschlagen)
-Im Endstand keine. Beim ersten Lauf 1 Fehler: syntax.json, `{$one} et {$two}` (fr): erwartet `1,3 et 4,2`, erhalten `1.3 et 4.2`. Ursache war UNSERE Registry: ohne `.with_numbers(&mf2::fn_number::NUMBERS)` formatiert mf2 nicht annotierte Zahlen neutral (Spec 2.6). Das betrifft UNSERE Nutzung ({$n} ohne `:number` mit Value::Number/Count). Behoben in `src/texts.rs` (eine Zeile) und im Test abgesichert (`core.rs`: `{$p}` de 1,5).
+## Error classes (failed)
+None at the end. The first run had 1 failure: syntax.json, `{$one} et {$two}` (fr): expected `1,3 et 4,2`, got `1.3 et 4.2`. The cause was OUR registry: without `.with_numbers(&mf2::fn_number::NUMBERS)` mf2 formats unannotated numbers neutrally (spec 2.6). That concerns OUR use ({$n} without `:number` with Value::Number/Count). Fixed in `src/texts.rs` (one line) and covered by a test (`core.rs`: `{$p}` de 1,5).
 
-## Einordnung fuer FreeSynergy
-- Betrifft uns (einfache Nachrichten, Variablen, Plural, Zahl, Fallback, Escapes, Syntaxfehler): alles bestanden (syntax, syntax-errors, data-model-errors, number, integer, percent, offset, string, bidi, fallback ohne :test).
-- Betrifft uns nicht: currency, date/time/datetime, :test:*, u:dir/u:id, expParts (Teile-Ausgabe).
-- `core` (tests/core.rs, 23 eigene Faelle + 5 Syntaxfehler, hart): 100 % bestanden. Enthaelt :plural-Selektion (en/de/pl, ordinal), :number, :integer, :string, Escapes, fehlende Variable / unbekannte Funktion / falscher Operand mit Fallback.
+## What it means for FreeSynergy
+- Concerns us (simple messages, variables, plural, number, fallback, escapes, syntax errors): all passed (syntax, syntax-errors, data-model-errors, number, integer, percent, offset, string, bidi, fallback without :test).
+- Does not concern us: currency, date/time/datetime, :test:*, u:dir/u:id, expParts (parts output).
+- `core` (tests/core.rs, 23 own cases + 5 syntax errors, hard): 100 % passed. It holds :plural selection (en/de/pl, ordinal), :number, :integer, :string, escapes, a missing variable / unknown function / wrong operand with fallback.
