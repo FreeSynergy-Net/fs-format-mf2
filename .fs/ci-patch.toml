@@ -9,23 +9,23 @@ fs-core-command = { git = "https://github.com/FreeSynergy-Net/fs-core-registry",
 fs-core-code = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
 fs-core-registry = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
 
-# The connector and door crates of C1 (C8 line unreviewed/c8-port-and-distro-040 for contract, os, connector and install-plan; C1 door unreviewed/door-plan-key; all on registry 0.4.0).
+# The connector and door crates of C1 (branch unreviewed/c8-port-and-distro-040 of fs-core-connector for contract, os, connector and install-plan; branch unreviewed/door-plan-key of fs-core-door; all on registry 0.4.0).
 fs-core-contract = { git = "https://github.com/FreeSynergy-Net/fs-core-connector", rev = "b8d6a77d6e71a288a281ef82058ace4e75e19e8f" }
 fs-core-os = { git = "https://github.com/FreeSynergy-Net/fs-core-connector", rev = "b8d6a77d6e71a288a281ef82058ace4e75e19e8f" }
 fs-core-connector = { git = "https://github.com/FreeSynergy-Net/fs-core-connector", rev = "b8d6a77d6e71a288a281ef82058ace4e75e19e8f" }
 fs-core-door-client = { git = "https://github.com/FreeSynergy-Net/fs-core-door", rev = "b3c22e2f1c8b8ef7b4f9953692e9bbb6195851c2" }
 fs-core-install-plan = { git = "https://github.com/FreeSynergy-Net/fs-core-connector", rev = "b8d6a77d6e71a288a281ef82058ace4e75e19e8f" }
 
-# The format crates of C10 (pushed branch unreviewed/c10-line, which holds fsp, path, format and synonyms).
+# The format crates (pushed branch unreviewed/c10-line, which holds fsp, path, format and synonyms).
 fs-format-fsp = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "127d7b9dde63de6f6290291374f54cf3bbff452a" }
 fs-core-format-path = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "127d7b9dde63de6f6290291374f54cf3bbff452a" }
 fs-core-format = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "127d7b9dde63de6f6290291374f54cf3bbff452a" }
 fs-core-format-synonyms = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "127d7b9dde63de6f6290291374f54cf3bbff452a" }
 fs-core-format-finding = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "127d7b9dde63de6f6290291374f54cf3bbff452a" }
 
-# The language tag crate (C8): pushed branch unreviewed/first-landing; it needs fs-object 0.9.0 (not indexed yet): this repo at the pushed head c2-pin-members-11.
+# The language tag crate: pushed branch unreviewed/first-landing; it needs fs-object 0.9.0 (not indexed yet): this repo at the pushed head c2-pin-members-11.
 fs-object-language-tag = { git = "https://github.com/FreeSynergy-Net/fs-object-language-tag", rev = "2cc85c6bb946c27a2e6cbf3b6485195e7a1d4946" }
 fs-object = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "c5c29d164ca7566ca5a3d8b9da15ab838b4d1bb4" }
 
-# The Text kind crate with the words module (C12 branch unreviewed/c12-start).
+# The Text kind crate with the words module (branch unreviewed/c12-start of the repo fs-object-text).
 fs-object-text = { git = "https://github.com/FreeSynergy-Net/fs-object-text", rev = "9c2b695035229972379335255d7c2f84ad7c7f94" }
