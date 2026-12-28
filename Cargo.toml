@@ -1,11 +1,11 @@
 [package]
 name = "fs-format-mf2"
 description = "FreeSynergy texts as Unicode MessageFormat 2 (ADR 0057): Words over the mf2 library, fallback chain, pairing check, loader of packed catalogs"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-repository.workspace = true
-rust-version.workspace = true
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/FreeSynergy-Net/fs-format-mf2"
+rust-version = "0.1.0"
 publish = ["freesynergy"]
 
 [features]
@@ -18,7 +18,7 @@ compile = ["mf2/compile"]
 [dependencies]
 # The language tag: the ONE BCP 47 parse (a value kind of the object contract).
 fs-object-language-tag = { version = "0.1.0", registry = "freesynergy" }
-fs-core-object-text = { path = "../fs-core-object-text", version = "0.9.0", registry = "freesynergy" }
+fs-object-text = { version = "0.1.0", registry = "freesynergy", features = ["words"] }
 # The reader of packed catalogs and manifests (no writer) and the date table of a language (`with_server_data`, no axum).
 mf2-catalog = { version = "=3.0.0", features = ["manifest", "server-data"] }
 # The calendar names (weekday, month, titles, week start) of a language: ICU4X formatters over the packed `names.blob`.

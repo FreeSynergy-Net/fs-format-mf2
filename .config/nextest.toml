@@ -1,0 +1,18 @@
+# cargo-nextest profiles for this repo (little but often: quick tests on every change, the full set only in CI).
+# Checked with `cargo nextest list`; profile names follow the fs-components pattern.
+# Tests are assigned by file name only (binary = <package>::<file>, package = directory name).
+# Only the tiers this repo has hits for; binary(...) only with a proven hit (nextest refuses empty sets).
+# Tiers: quick (unit / model) | release (CI only). There are no other tiers here.
+
+[profile.default]
+fail-fast = false
+
+[profile.quick]
+fail-fast = true
+retries = 0
+slow-timeout = { period = "30s", terminate-after = 4 }
+
+[profile.release]
+fail-fast = false
+retries = 0
+slow-timeout = { period = "60s", terminate-after = 10 }
