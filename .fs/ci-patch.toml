@@ -1,6 +1,6 @@
 # CI patch by sha (tool step for a branch; NEVER on a landing head): the registry crates of the 0.4.0 release, by the pushed sha of main of the registry repo.
 [registries.freesynergy]
-index = "https://github.com/FreeSynergy-Net/fs-crates"
+index = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 
 [patch.freesynergy]
 fs-core-value = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
