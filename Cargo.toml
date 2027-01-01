@@ -39,8 +39,6 @@ mf2 = { version = "=3.0.0", features = ["host-web", "number", "host-web-datetime
 
 [dev-dependencies]
 serde_json = "1"
-# The live view types of the language window (the clock row hears a language change through them).
-fs-core-registry = { version = "0.4.0", registry = "freesynergy" }
 
 # These tests compile `.mf2` sources at run time, the old way; without `compile` there is nothing for them to test.
 [[test]]

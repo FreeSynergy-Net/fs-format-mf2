@@ -4,9 +4,9 @@
 //! Tests: model tests over the `check_counts` render for n = 0, 1, 2 in German and English; the counter-test is a message
 //! that was written without a plural selector.
 
-use fs_object_text::words::Words;
 use fs_format_mf2::{Source, check_counts};
 use fs_object_language_tag::Language;
+use fs_object_text::words::Words;
 
 const EN_GOOD: &str = "pages =\n  .input {$count :number}\n  .match $count one {{{$count} page}} * {{{$count} pages}}\n";
 const DE_GOOD: &str = "pages =\n  .input {$count :number}\n  .match $count one {{{$count} Seite}} * {{{$count} Seiten}}\n";

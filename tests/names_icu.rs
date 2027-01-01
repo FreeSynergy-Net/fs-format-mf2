@@ -3,9 +3,9 @@
 
 use std::sync::Arc;
 
-use fs_object_text::words::{DateNames, Weekday, Width};
 use fs_format_mf2::{DateDir, date_names};
 use fs_object_language_tag::Language;
+use fs_object_text::words::{DateNames, Weekday, Width};
 
 fn names(tag: &str) -> Arc<dyn DateNames> {
     let dir =

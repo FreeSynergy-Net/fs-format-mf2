@@ -7,8 +7,8 @@ use std::collections::HashMap;
 use std::fmt;
 use std::sync::Mutex;
 
-use fs_object_text::words::{TEXT_MAX_BYTES, TextId};
 use fs_object_language_tag::Language as Tag;
+use fs_object_text::words::{TEXT_MAX_BYTES, TextId};
 
 use crate::Mf2Texts;
 use crate::backend::Compiled;

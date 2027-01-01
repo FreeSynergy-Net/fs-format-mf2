@@ -3,9 +3,9 @@
 
 use std::path::{Path, PathBuf};
 
-use fs_object_text::words::{Args, Words};
 use fs_format_mf2::{DateDir, LoadError, Mf2Texts, PackedBytes};
 use fs_object_language_tag::Language;
+use fs_object_text::words::{Args, Words};
 
 fn packed() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/packed")

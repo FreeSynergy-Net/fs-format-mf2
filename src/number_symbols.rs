@@ -8,8 +8,8 @@
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock, PoisonError};
 
-use fs_object_text::words::{Args, chain, english};
 use fs_object_language_tag::Language as Tag;
+use fs_object_text::words::{Args, chain, english};
 
 use crate::backend::Compiled;
 use crate::date_data::registry_for;

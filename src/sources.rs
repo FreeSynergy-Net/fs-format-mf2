@@ -6,8 +6,8 @@
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-use fs_object_text::words::{chain, english};
 use fs_object_language_tag::Language;
+use fs_object_text::words::{chain, english};
 
 use crate::backend::Compiled;
 use crate::date_data::registry_for;
