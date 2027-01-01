@@ -1,7 +1,7 @@
 # mf2 3.0.0 against the official MessageFormat 2 suite
 
 Suite: unicode-org/message-format-wg, Commit 16372a6, `test/tests/**/*.json` (462 cases).
-Test: `tests/conformance.rs` (branch unreviewed/mf2-conformance), directly over `mf2` (registry as in `Mf2Texts`: string, number, integer, percent, offset; bidi per case).
+Test: `tests/conformance.rs`, directly over `mf2` (registry as in `Mf2Texts`: string, number, integer, percent, offset; bidi per case).
 Check: the output (`exp`) is equal, and the set of error types (`expErrors`: syntax and data model at compile time, runtime at format time) is equal. `expParts` is NOT checked (only counted).
 
 | File | passed | failed | not supported | of these with expParts |

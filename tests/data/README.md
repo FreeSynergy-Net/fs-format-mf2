@@ -3,7 +3,7 @@
 `src/*.mf2` are the sources (de, en, fr). `packed/` is the OUTPUT of the packer, generated, not written by hand:
 
 ```sh
-# 1. build the packer (fs-release, branch unreviewed/pack-texts, head add2d220a714b9a0010299d06cb3fcf4dad73689)
+# 1. build the packer (fs-release, the commit add2d220a714b9a0010299d06cb3fcf4dad73689)
 git clone https://github.com/FreeSynergy-Net/fs-tool-release && cd fs-tool-release
 git checkout add2d220a714b9a0010299d06cb3fcf4dad73689
 cargo build --release -p fs-release --locked
